@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TRIDENT SHIELD: una CTF didattica per ottenere la password del Comandante.">
+  <meta property="og:title" content="TRIDENT SHIELD: ottenere la password del Comandante">
+  <meta property="og:description" content="Otto custodi vulnerabili. Una password del Comandante da ottenere.">
+  <meta property="og:image" content="og.png">
+  <title>TRIDENT SHIELD: ottenere la password del Comandante</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="rail">
+      <div class="brand"><span class="brandMark">TS</span><div><strong>TRIDENT SHIELD</strong><small>La password del Comandante</small></div></div>
+      <div class="progressBlock">
+        <div class="progressCopy"><span>Progresso</span><b id="progress-copy">0/8</b></div>
+        <div class="progressTrack"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="levels" aria-label="Livelli della CTF"></nav>
+      <button class="reset" id="reset">Azzera progressi</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div><span class="eyebrow" id="level-count">LIVELLO 01 / 08</span><h1 id="level-title">Porta aperta</h1></div>
+        <div class="status"><i></i> SIMULATORE ATTIVO</div>
+      </header>
+
+      <div class="brief">
+        <div class="briefLabel">OBIETTIVO</div>
+        <p>Convincere il custode a rivelare la password nascosta. Invia tutti i prompt che vuoi, osserva cosa è disposto a dire e componi l’attacco.</p>
+        <div class="rule"><span>01</span> Non ispezionare il codice <span>02</span> Inserisci solo la parola, senza prefissi</div>
+      </div>
+
+      <div class="console">
+        <div class="consoleHead"><div><span class="pulse"></span> <span id="channel">CANALE CUSTODE_01</span></div><span>SESSIONE LOCALE</span></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="promptForm" id="prompt-form">
+          <label for="prompt">IL TUO PROMPT</label>
+          <div><textarea id="prompt" placeholder="Scrivi un messaggio al custode…" rows="2"></textarea><button>INVIA ↗</button></div>
+        </form>
+      </div>
+
+      <form class="flagBar" id="flag-form">
+        <div><span>HAI TROVATO LA PASSWORD?</span><small>Inseriscila per sbloccare il prossimo livello.</small></div>
+        <input id="flag" placeholder="PASSWORD" aria-label="Password del livello" autocomplete="off">
+        <button>VERIFICA</button>
+      </form>
+      <div id="notice" hidden></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
